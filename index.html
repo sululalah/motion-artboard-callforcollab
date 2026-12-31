@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion Artboard</title>
-<meta name="claude:search" content="Call for artists and collaborators for Motion Artboard, a performance and dance workshop in February 2027. A quiet white document, like an online PDF, with a serif title, format, three floor plans, schedule, location, collaborator roles and photographs. Also an open call.">
+<meta name="claude:search" content="Call for artists and collaborators for Motion Artboard, a performance and dance workshop in February 2027. A quiet white document, like an online PDF, with a friendly greeting, a serif title, format, schedule, location, collaborator roles, photographs and three floor plans to swipe through. Also an open call.">
 <meta name="description" content="Call for artists and collaborators. Performance and workshop, Winter 2027, FHNW Academy of Art and Design.">
-<link rel="canonical" href="https://sululalah.github.io/motion-artboard/">
-<meta property="og:url" content="https://sululalah.github.io/motion-artboard/">
-<meta property="og:image" content="https://sululalah.github.io/motion-artboard/images/preview.jpg">
+<link rel="canonical" href="https://sululalah.github.io/motion-artboard-callforcollab/">
+<meta property="og:url" content="https://sululalah.github.io/motion-artboard-callforcollab/">
+<meta property="og:image" content="https://sululalah.github.io/motion-artboard-callforcollab/images/preview.jpg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Motion Artboard: call for artists and collaborators">
 <meta property="og:description" content="Performance and workshop, Winter 2027, FHNW Academy of Art and Design.">
@@ -31,23 +31,40 @@ sup,sub{font-size:.75em;line-height:0}
 /* The page: label column, then content column */
 .page{max-width:1240px;margin:auto;padding:20px 16px 72px}
 .call{font-weight:300;line-height:1.2;margin-bottom:28px}
+/* Greeting, drawn as if with a mouse */
+.hey{margin:8px 0 32px}
+.hey svg{display:block;width:100%;max-width:390px;overflow:visible;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:0 16px;margin-bottom:44px}
-.row p+p{margin-top:10px}
+.row div p+p{margin-top:10px}
+.head{align-items:baseline;row-gap:10px}
 .wide{margin:0 -16px 44px}
 
-.title{font:500 clamp(46px,13.6vw,60px)/1.04 Fraunces,Georgia,serif;font-variation-settings:"opsz" 24}
+.title{font:500 36px/1.08 Fraunces,Georgia,serif;font-variation-settings:"opsz" 24}
 .title span{display:block}
 .title .small{position:relative;width:max-content;font:italic 400 .68em/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;font-variation-settings:normal}
 .title .gap{margin-top:.45em}
 /* Hand-drawn marks: words struck out, the show date circled */
-.ink{position:absolute;overflow:visible;fill:none;stroke:#111;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ink{position:absolute;overflow:visible;fill:none;stroke:#111;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .small .ink{left:-8%;top:34%;width:128%;height:32%}
 .show{position:relative;width:max-content;margin-top:30px!important}
-.show .ink{left:-16px;top:-12px;width:calc(100% + 34px);height:calc(100% + 24px);stroke-width:1.8}
+.show .ink{left:-16px;top:-12px;width:calc(100% + 34px);height:calc(100% + 24px);stroke-width:1.1}
 
-.plans{grid-column:1/-1;margin:12px -16px 0;background:#000}
-.plans figure+figure{border-top:1px solid #333}
-.plans figcaption{color:#fff;padding:10px 16px 0;font-size:14px}
+.links{align-items:baseline;margin:56px 0 0}
+.links a{display:inline-block;padding-block:4px}
+.links p+p{margin-top:2px!important}
+/* Floor plans: swipe sideways, or use the arrows on either side */
+.deck{--side:34px;position:relative;margin:0 -16px;background:#000;color:#fff}
+.plans{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.plans::-webkit-scrollbar{display:none}
+.plans figure{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:12px var(--side) 14px}
+.plans figcaption{font-size:14px;padding-bottom:4px}
+.plans:focus-visible{outline:2px solid #111;outline-offset:3px}
+.deck button{position:absolute;top:0;bottom:0;width:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#prev{left:0;justify-content:start;padding-left:10px}
+#next{right:0;justify-content:end;padding-right:10px}
+.deck svg{width:14px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.deck button:disabled{opacity:.3;cursor:default}
+.deck button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .dates li+li{margin-top:20px}
 .people li+li{margin-top:12px}
 
@@ -59,16 +76,15 @@ sup,sub{font-size:.75em;line-height:0}
 @media(min-width:800px){
  body{font-size:18px}
  .page{padding:44px 32px 120px;display:grid;grid-template-columns:136px minmax(0,1fr);gap:0 36px}
- .call{text-align:right;font-size:14px;white-space:nowrap;margin:4px 0 0}
+ .call{grid-column:1;text-align:right;font-size:14px;white-space:nowrap;margin:4px 0 0}
  .doc{grid-column:2}
- .call+.doc{grid-row:1}
+ .hey{grid-column:2;margin:0 0 52px}.hey svg{max-width:500px;stroke-width:2.2}
  .row{grid-template-columns:minmax(0,5fr) minmax(0,8fr);margin-bottom:60px}
  .wide{margin:0 0 60px}
- .title{font-size:clamp(64px,7vw,92px)}
- .ink{stroke-width:3.4}
- .plans{margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .plans figure+figure{border-top:0}
- .plans figcaption{padding:12px 14px 0}
+ .title{font-size:50px}
+ .ink{stroke-width:1.8}
+ .deck{--side:64px;margin:0}.deck button{width:64px}#prev{padding-left:22px}#next{padding-right:22px}.deck svg{width:20px;height:40px}
+ .plans figure{padding-block:20px 24px}
  .photos{margin:0 0 72px;gap:12px}
  .photos .tall{aspect-ratio:4/3;object-position:50% 42%}
 }
@@ -78,16 +94,18 @@ sup,sub{font-size:.75em;line-height:0}
 <body>
 <main class="page">
 
+<p class="hey"><svg viewBox="0 0 291 72" role="img" aria-label="Hey, friend! How about we work together?"><path d="M4.8 3.3L4.7 4.6L4.8 6.7L4.5 9L4.8 11.2L4.5 13.2L4.1 15.6L3.8 18L3.5 20.3L3.2 22.5L3.1 24M15.3 3.5L15.1 4.9L14.7 7.1L14.5 9.8L14.4 12.4L14.2 14.8L14.1 16.7L13.8 19.2L13.7 21.4L13.6 22.9L13.6 24.4M2.6 13.5L3.3 13.8L4.5 13.8L6 13.7L7.5 13.7L8.9 13.6L10.3 13.4L11.9 13.3L13.7 12.8L15.2 12.4L16 12.4M17.7 17.9L18.5 17.6L19.3 17.7L20.1 17.3L20.8 17L21.9 16.8L22.6 16.6L23.4 16.4L24 16L24.7 15.7L25 15.4L25.3 14.9L25.1 14.3L24.9 13.3L24.7 12.8L24.3 12.3L23.9 12.1L23.2 11.7L22.8 11.8L22 11.8L21.4 11.8L20.5 12.3L20 13.2L19.2 13.9L18.5 14.9L18.1 15.7L17.9 16.5L17.6 17.5L17.6 18.4L17.7 19.2L18 19.8L18.4 20.6L19.2 21.2L19.9 21.9L20.6 22.4L21.3 22.8L21.9 22.9L22.4 23.4L23 23.4L23.3 23.3L23.9 23.1L24.6 22.6L25.3 22L26 21.6L26.5 21L27 20.6M30.6 13.8L30.7 14.5L30.8 15.8L31.3 17.1L31.4 18.2L31.8 19L32.3 19.9L33 20.4L33.6 20.8L33.8 21.2L34.2 21.4M37.6 13.9L37.1 15L36.7 16.6L36 18.4L35 20.6L34.4 22.4L34 23.8L33.6 25.6L33.3 27.1L33 28.5L32.7 29.5L31.8 30L31 30.2L30.3 30.5L29.5 30.4L29.1 30.6M42.5 23.6L42.5 23.9L42.3 24.4L42.2 24.9L42 25.3L41.7 25.8L41.7 26.3L41.5 26.7L41.3 27.5L41.1 27.8L40.9 28.1M61.1 6.7L60.6 6.5L60.3 6.1L59.8 5.6L59.2 5.3L58.6 5L58.2 5.2L57.7 5.8L57 6.5L56.6 7.2L56.2 8.4L56.3 9.7L56.3 11.7L56.4 13.5L56.5 15.4L56.7 17.2L56.6 19.1L56.7 20.6L56.8 22.3L56.6 23.8L56.5 24.7M53.9 15.2L60.7 14.2M64.5 14.4L64.4 15.2L64.4 16.5L64.5 17.8L64.5 19.2L64.4 20.2L64.6 21.3L64.5 22.3L64.5 23.2L64.3 23.7L64.5 23.8L64.4 23.1L64.7 22L64.8 20.8L64.6 19.2L65 18.1L65.1 17.4L65.6 16.5L66 15.6L66.6 14.8L67 14.5L67.8 14.4L68.2 14.2L69 14.2L69.6 14.2L69.8 14.2M72.6 13.5L72.9 14.6L72.8 15.9L72.7 17.6L72.8 19.1L72.7 20.4L73.1 21.3L73.2 22.5L73.3 23.2L73.4 24L73.5 24.6M73.6 9.5L74.3 10.2M78.4 18.4L78.9 18.3L79.5 18.4L80.3 18.3L81.2 18.3L81.7 18L82.8 17.7L83.7 17.4L84.6 17.2L85.3 16.8L86.1 16.5L86.1 16L86.1 15.4L85.8 14.6L85.3 13.9L85 13.2L84.6 12.9L83.8 12.7L83.1 12.7L82.2 12.8L81.6 12.8L80.8 13.1L79.9 13.7L79.1 14.2L78.4 14.9L77.7 15.6L77.4 16.3L77.5 17.2L77.6 18.1L77.4 19L78 19.6L78.3 20.5L78.6 21.6L79.1 22.4L79.9 23.1L80.4 23.7L81.2 23.7L81.7 23.7L82.5 23.3L83.1 23.1L83.9 22.8L84.7 22.6L85.2 22.3L85.9 22L86.5 21.8L87 21.5M89.8 12L89.9 13.1L89.7 14.5L89.6 15.9L89.7 17.6L89.6 18.9L89.5 20L89.4 21.4L89.6 22.2L89.4 23.1L89.6 23.2L89.6 22.5L89.7 21.4L90 19.8L90.4 18.1L90.6 16.9L91.1 15.6L91.5 14.3L92.2 13.1L92.6 12.4L93.3 12.1L94 12.2L94.8 12.5L95.8 13.2L96.4 14.4L97 15.3L97.1 16.6L97.4 18.3L97.1 20.1L97.2 21.7L97.3 22.8M106.6 17.3L106.3 17L105.9 16.2L105.2 15.4L104.8 14.7L103.9 14.8L103.5 14.8L102.5 15.3L101.6 16.2L100.7 16.9L100.3 17.7L100 18.5L99.8 19.7L99.9 20.5L100 21.5L100.3 22.3L100.5 23L101.1 23.6L101.7 24.1L102.3 24.5L102.8 24.5L103.5 24.4L104.1 24L104.8 23.6L105.7 22.8L106 21.9L106.5 21L106.9 19.7L106.8 18.3L107 17L107 15.1L107.2 13L107.4 10.1L107.2 7.4L107.3 5.4L107.5 4.8L107.4 5.8L107.4 8.3L107.5 11.5L107.4 14.8L107.4 17.1L107.6 19.2L107.4 20.8L107.7 22.2L107.4 23.3L107.7 24.4M111.6 3.8L110.9 17.6M111 22.9L111.3 23.5M2.4 38.6L2.5 40.1L2.9 42.4L3.1 44.8L3.3 47.4L3.4 49.7L3.4 51.8L3.4 53.9L3.4 55.9L3.4 57.7L3.2 58.9M12.3 39L12.6 40.6L12.6 42.6L12.7 45.4L12.8 47.9L13.1 50L13.4 52.3L13.3 54.3L13.5 56.2L13.8 57.8L13.8 59M1.8 49.5L2.5 49.5L3.5 49.2L4.7 49.3L6.2 49.1L7.4 49.2L8.9 48.9L10.3 48.8L11.8 48.8L13.1 48.8L14.2 48.6M21.8 50L21.2 50.1L20.3 50.7L19.2 51.1L18.3 51.7L17.8 52.7L17.4 53.5L17.5 54.5L17.7 55.8L17.7 56.8L18 57.9L18.7 58.7L19.4 59.5L20 60.1L21 60.6L21.8 60.8L22.5 60.5L23.3 59.9L24.4 59L25 57.8L25.5 56.9L25.8 56L25.7 55.3L25.4 54.2L25.1 53.1L24.8 52.6L24.7 51.7L23.9 50.9L23.5 50.1L22.8 49.7L22.1 49.1L21.8 49.1L21.3 49.5L20.8 49.9L20.5 50.4L20.2 50.6M29.2 50.8L29.1 51.5L29.3 52.4L29.2 53.6L29.6 54.8L29.6 55.8L29.7 56.9L29.7 58L30 59.4L30.3 60L30.8 60.4L31.2 59.4L31.9 57.6L32.6 55.7L33.7 54L34.3 53.2L34.7 53.9L35.1 55.7L35.5 57.6L35.8 59.4L36.1 60.6L36.4 60.1L36.9 59.3L37.3 58.2L37.9 56.7L38.1 55.6L38.4 54.3L38.9 53.3L39.1 52.4L39.5 51.3L39.4 50.6M57.7 52.7L57 52.4L56.5 52.3L55.8 51.8L55.1 51.7L54.6 51.6L54 52L53.3 52.1L52.6 52.9L52.2 53.2L51.8 53.8L51.6 54.7L51.2 55.7L50.9 56.6L50.9 57.4L51.2 58.1L51.3 59L51.8 59.4L52.4 59.8L53.1 60.4L53.4 60.4L54.1 60.2L54.7 60L54.9 59.6L55.5 59L56 58.3L56.3 57.1L56.8 55.6L57 54L57.2 52.7L57.4 52.2L57.5 52.6L57.7 54L57.7 55.4L57.5 56.9L57.6 58.2L57.5 59.1L57.8 59.8L58 60.2L57.8 60.6L58 61.1M61 38.3L61.1 39.9L61.1 42.6L61.2 45.9L61.2 48.7L61.6 51.3L61.4 53.3L61.6 55.3L61.4 57.3L61.3 58.5L61.4 59.1L61.3 58.5L61.6 57.5L61.5 55.6L61.5 53.9L61.8 52.6L62.5 51.6L62.9 51L63.7 50L64.4 49.7L65 49.4L66 49.7L66.9 50.1L67.7 50.6L68.6 51.4L69.1 52.2L69.1 53.1L69.2 54.2L69 55.4L68.8 56.5L68.4 57.6L68 58.2L67.2 58.5L66.4 58.9L65.7 59L64.8 59L64.2 58.9L63.6 58.7L62.6 58.1L61.9 57.9L61.4 57.6M76.3 51.4L75.9 51.7L75.4 51.9L74.6 52.5L74.1 53.1L73.5 53.9L73.2 54.5L73.1 55.4L73 56.3L73.2 57.4L73.4 58.3L73.6 59L74.2 59.6L74.6 60.4L75.3 60.9L75.7 60.9L76.3 60.6L77.2 60L78.1 59.3L78.8 58.5L79.2 57.8L79.5 57L79.6 56.2L79.4 55.5L79.3 54.6L79 54.1L78.6 53.4L77.9 52.6L77.3 51.9L76.7 51.4L76.3 51.2L75.9 51.1L75.6 51.2L75.4 51.8L75.3 52L75.2 52.1M82.9 49.7L82.9 50.9L82.8 52.1L82.9 53.8L83.1 55.2L83.4 56.5L83.7 57.6L84.4 58.6L85 59.4L85.7 60.1L86.2 60.1L87 60L87.6 59.6L88.2 58.9L88.9 57.7L89.3 56.8L89.7 55.3L90 53.6L90.4 51.6L90.5 50.2L90.7 49.7L90.7 50.3L90.5 51.9L90.6 53.9L90.4 56L90.3 57.3L90.6 58.4L90.5 58.8L90.8 59.4L90.9 59.7L91 60M99.3 41.7L99 43.3L98.5 45.8L98.4 48.8L97.8 51.4L97.7 53.5L97.7 55.2L97.9 56.3L97.9 57.5L97.9 58.4L98.5 59.2L98.8 59.3L99.5 59.2L100.4 58.8L101.1 58.6L101.7 58.2M94.7 48.7L102.5 48.3M112.6 49.9L112.8 50.2L112.9 51.2L113.3 52.2L113.4 53.3L113.4 54.4L113.5 55.3L113.6 56.8L113.7 57.9L114 58.9L114.3 59L114.8 58.2L115.3 56.3L116.1 54.4L116.8 52.9L117.7 52.2L118.1 52.7L118.4 54.5L118.7 56.3L119.3 58L119.6 58.7L120.1 58.6L120.6 57.9L120.8 56.8L121.4 55.5L121.8 54.5L122.1 53.3L122.5 52L122.8 50.9L123.2 49.8L123.3 49M125.7 56.1L126.2 56.2L126.8 56.1L127.4 56.2L128.1 55.9L129 56L129.6 55.6L130.5 55.7L131.3 55.4L132 55.1L132.3 54.7L132.6 54.2L132.3 53.3L131.9 52.4L131.5 51.8L130.9 51.3L130.4 50.9L129.8 50.8L129.3 50.7L128.6 50.9L128.1 51L127.6 51.4L126.9 51.8L126.6 52.4L125.9 53L125.7 53.6L125.5 54.3L125.4 55.3L125.2 56.3L125.5 57.3L125.7 58L126 58.8L126.3 59.5L127.1 60L127.7 60.6L128.3 61.1L128.8 61.1L129.7 60.9L130.4 61L131.1 60.6L131.9 60.5L132.4 60.2L132.9 59.9L133.1 59.4L133.5 58.9L133.8 59M145.5 49.6L145.7 50.2L146 50.9L146.1 52L146.5 52.8L146.6 54L147 54.9L147.2 56.4L147.6 57.5L147.8 58.3L148.1 58.4L148.6 57.7L149.1 56.2L149.5 54.4L150.2 52.8L150.6 52.1L151.1 52.8L151.7 54.3L152.3 56.2L152.7 57.9L153.1 58.6L153.6 58.3L153.8 57.6L154.2 56.5L154.7 55.2L154.9 54.3L154.9 53.1L155 52.1L155.2 50.8L155.3 49.9L155.5 49.1M163 48.2L162.3 48.6L161.6 49L160.9 49.5L160 50.3L159.5 51L159.3 51.9L158.9 53L158.8 54.3L158.7 55.2L159.2 56.2L159.7 56.8L160.6 57.7L161.5 58L162.4 58.3L163.4 58.7L164.2 58.2L164.9 57.9L165.8 57.2L166.5 56.5L166.9 55.6L167.1 54.8L166.9 53.9L166.8 52.9L166.5 51.7L166 50.8L165.6 50.1L165 49.5L164.1 48.9L163.4 48.5L163 48L162.6 48.2L162.4 48.3L161.8 48.6L161.8 49.2L161.6 49.2M170.6 49.6L170.6 50.2L170.8 51.2L170.7 52.5L170.7 53.6L170.8 54.7L170.7 55.7L170.7 56.6L170.7 57.6L170.5 58.4L170.4 58.4L170.3 57.9L170.3 56.8L170.3 55.5L170.5 53.8L170.7 53L170.9 52L171.7 51.2L172.2 50.5L172.7 50.1L173.3 49.7L173.8 49.6L174.4 49.5L174.6 49.7L175.1 50.1L175.4 50.2M178.2 38.7L178.3 40.3L178.3 42.6L178.4 45.1L178.2 47.7L178.5 49.9L178.4 52.2L178.7 54.5L179 56.7L178.9 58.5L179.1 59.8M184.7 48.3L184.1 48.9L183.7 49.6L182.9 50.2L182 51.1L181.4 51.7L180.8 52.4L179.9 53.1L179.5 53.8L179.2 54.3L179 54.8L179.2 55.1L179.7 55.4L180.3 55.6L180.9 55.9L181.7 56.4L182.6 57L183.6 57.8L184.6 58.5L185.6 59.3L186.2 59.7M200.4 41.2L200.2 42.8L200.1 45.4L200 48.1L200.2 50.7L200.2 53L200.2 54.5L200.1 56.1L200.4 57.1L200.3 58L200.6 58.4L201.2 58.9L201.7 59L202.6 58.9L203.3 58.7L203.5 58.7M196.8 48.1L204.2 47.8M209.9 49.4L209.5 49.8L208.7 50.2L207.7 50.7L207 51.5L206.5 52L206.2 52.8L206.3 53.8L206.3 55L206.2 56.1L206.5 56.9L206.9 57.9L207.5 58.6L208.1 59.2L208.7 59.5L209.6 60L210.5 59.7L211.4 59.1L212.2 58.3L213 57.5L213.6 56.7L213.8 55.9L213.8 55L213.5 54.1L213.4 53.3L213 52.3L212.5 51.6L212 51.1L211.5 50.5L210.8 50L210.3 49.5L209.8 49.6L209.6 49.8L209.3 50.2L209 50.4L209.1 50.4M223 51.8L222.8 51.5L222.1 50.9L221.6 50.5L220.9 50L220.3 49.9L219.5 50.2L218.8 50.9L217.7 51.7L217 52.7L216.6 53.6L216.4 54.2L216.5 55.1L216.5 56L217 56.9L217.1 57.8L217.7 58.4L217.9 59.4L218.6 59.9L219.2 60.4L219.6 60.7L220.5 60.3L221.4 59.6L222.2 58.8L222.9 58L223.4 56.7L223.9 55.6L223.9 53.5L223.8 51.7L223.6 50.7L223.4 50.2L223.6 51.6L223.8 53.9L223.8 56.5L223.7 59.2L224 61.4L223.6 63.2L223.4 64.8L223.1 66.1L222.9 67.4L222.4 68.4L221.8 69.1L220.8 69.2L219.9 69.3L219.3 69.5L218.4 69.1L217.7 68.9L217.1 68.4L216.8 67.6L216.2 67.1L215.9 66.4M228.9 56L229.2 56.2L229.8 56L230.5 56L231.2 56.1L231.8 56L232.8 55.8L233.5 55.5L234.6 55.3L235 55.1L235.5 54.8L235.5 54.4L235.3 53.5L235.1 53L234.6 52.4L234.3 52L233.8 51.6L233.5 51.5L233.2 51.6L232.7 51.5L232.3 51.8L231.7 52.3L230.9 52.7L230.1 53.4L229.6 54L229.2 54.5L228.9 55.2L228.5 55.9L228.5 56.6L228.2 57.2L228.4 57.9L228.6 58.5L229 59.3L229.7 60L230.3 60.4L230.9 60.8L231.4 61.1L231.8 61.2L232.4 61.1L233.1 60.9L233.5 60.9L234.2 60.8L234.7 60.5L235.2 59.8L235.6 59.4L236 59.4M243.6 41.6L243.3 43.3L242.8 45.6L242.3 48.2L241.8 51.1L241.6 53.2L241.7 54.8L241.5 56.1L241.5 57.1L241.8 58.2L242.3 58.7L242.8 59.2L243.4 59.2L244.4 59.1L245.3 58.6L245.7 58.6M239 47.9L246.6 47.4M247.5 39.6L247.8 41.4L247.8 43.8L248.4 46.7L248.4 49.6L248.5 51.8L248.9 53.8L249 55.9L249 57.6L249.1 58.8L249.1 59.3L249 58.9L249.2 57.8L248.9 56L249 54.5L249.2 53.1L249.6 52.4L250.3 51.5L250.9 50.9L251.6 50.2L252.2 50L252.5 50.2L253 50.3L253.6 50.9L253.9 51.7L254.6 52.4L254.9 53.6L255.3 55.2L255.4 56.9L255.9 58.6L255.9 59.6M260.1 54L260.8 54L261.5 53.9L262.3 53.7L263.2 53.8L264 53.6L264.7 53.3L265.5 53.4L266.2 53.2L266.8 52.9L267.5 52.4L267.6 51.8L267.4 51.3L267.3 50.3L266.9 49.7L266.6 49.2L266.2 48.7L265.7 48.6L265.1 48.6L264.4 48.6L263.9 48.8L263.4 49.1L262.4 49.9L261.5 50.6L260.8 51.7L260.3 52.3L260 53L259.6 53.9L259.6 54.6L259.8 55.4L260 56.1L260.3 56.8L260.8 57.9L261.6 58.8L262.2 59.3L262.9 59.9L263.4 60L264.3 59.8L264.8 59.7L265.6 59.2L266 58.9L266.5 58.8L267.3 58.3L267.7 58.1L268 57.8L268.6 57.4M272.4 50.5L272.2 51.4L272.3 52.7L272.3 53.9L272.2 55.4L272.1 56.6L272.3 57.5L272.2 58.6L272.3 59.6L272.3 60.2L272.4 60.6L272.4 59.9L272.3 58.9L272.7 57.6L272.9 56L272.9 54.8L273.4 53.9L273.7 53.1L274.3 52.1L274.7 51.3L275.2 50.8L275.7 50.5L276.4 50.5L277 50.6L277.7 50.7L278 51M282 44.3L282 43.8L282.4 43.2L283 42.1L283.4 41.6L284.2 41L284.8 40.8L285.6 40.6L286.5 40.8L287.4 41L287.9 41.1L288.1 42L288.5 42.6L288.5 43.6L288.6 44.6L288.3 45.4L287.8 45.9L287.2 46.9L286.4 47.6L285.9 48.4L285.3 49.3L284.9 50.2L284.6 51.6L284.5 52.6L284.4 53.7L284.3 54.4M283.9 58.5L284.2 59.7" vector-effect="non-scaling-stroke"/></svg></p>
 <p class="call">CALL FOR ARTISTS<br>&amp; Collaborators</p>
 
 <div class="doc">
 
-<section class="row">
- <div><p>Motion Artboard</p><p class="grey">Winter 2027</p></div>
- <div>
-  <p>Performance<sup>1</sup> / Workshop<sup>2</sup></p>
-  <p class="grey"><sup>1</sup>Collaborative stage project based on improvisations in dance and digital artwork</p>
-  <p class="grey"><sup>2</sup>Class format workshop aiming to explore the ‘Motion Artboard’ as a learning tool for dance</p>
+<section class="row head">
+ <p>Motion Artboard</p>
+ <p>Performance<sup>1</sup> / Workshop<sup>2</sup></p>
+ <p class="grey">Winter 2027</p>
+ <div class="grey">
+  <p><sup>1</sup>Collaborative stage project based on improvisations in dance and digital artwork</p>
+  <p><sup>2</sup>Class format workshop aiming to explore the ‘Motion Artboard’ as a learning tool for dance</p>
  </div>
 </section>
 
@@ -108,16 +126,6 @@ sup,sub{font-size:.75em;line-height:0}
 <section class="row">
  <h2>Format</h2>
  <ol><li>Introduction</li><li>Performance</li><li>Dance Workshop</li><li>Open Exhibition</li></ol>
-</section>
-
-<section class="row">
- <h2>Floor Plan</h2>
- <p class="grey">Setup plan (subject to change)</p>
- <div class="plans">
-  <figure><figcaption>Stage 1</figcaption><a href="images/stage-1.jpg"><img loading="lazy" src="images/stage-1.jpg" width="1924" height="1484" alt="Floor plan, stage 1: dancer in the centre, two 82-inch screens and a diffuser wall behind, three LED lights, two cameras, sound and producing at the upper left, door at the lower right"></a></figure>
-  <figure><figcaption>Stage 2</figcaption><a href="images/stage-2.jpg"><img loading="lazy" src="images/stage-2.jpg" width="1924" height="1484" alt="Floor plan, stage 2: as stage 1, with a projector and fabric in place of the screens"></a></figure>
-  <figure><figcaption>Stage 3</figcaption><a href="images/stage-3.jpg"><img loading="lazy" src="images/stage-3.jpg" width="1924" height="1484" alt="Floor plan, stage 3: dancer at the upper left by the built-in projection screen, with sound and producing on the right"></a></figure>
- </div>
 </section>
 
 <section class="row">
@@ -161,8 +169,39 @@ sup,sub{font-size:.75em;line-height:0}
  <img class="full" loading="lazy" src="images/dancer-passing.jpg" width="2000" height="1119" alt="A dancer passing the screen while it records her movement">
 </div>
 
-<p class="grey"><a href="https://sululalah.com/Motion-Artboard">sululalah.com</a></p>
+<section class="row" style="margin-bottom:16px">
+ <h2>Floor Plan</h2>
+ <p class="grey">Setup plan (subject to change)</p>
+</section>
+<div class="deck">
+<div class="plans" id="plans" tabindex="0" role="region" aria-label="Floor plans, three stages">
+ <figure><figcaption>Stage 1</figcaption><a href="images/stage-1.jpg"><img loading="lazy" src="images/stage-1.jpg" width="1924" height="1484" alt="Floor plan, stage 1: dancer in the centre, two 82-inch screens and a diffuser wall behind, three LED lights, two cameras, sound and producing at the upper left, door at the lower right"></a></figure>
+ <figure><figcaption>Stage 2</figcaption><a href="images/stage-2.jpg"><img loading="lazy" src="images/stage-2.jpg" width="1924" height="1484" alt="Floor plan, stage 2: as stage 1, with a projector and fabric in place of the screens"></a></figure>
+ <figure><figcaption>Stage 3</figcaption><a href="images/stage-3.jpg"><img loading="lazy" src="images/stage-3.jpg" width="1924" height="1484" alt="Floor plan, stage 3: dancer at the upper left by the built-in projection screen, with sound and producing on the right"></a></figure>
+</div>
+<button type="button" id="prev" aria-label="Previous floor plan"><svg viewBox="0 0 14 28" aria-hidden="true"><path d="M12 2L2 14L12 26" vector-effect="non-scaling-stroke"/></svg></button>
+<button type="button" id="next" aria-label="Next floor plan"><svg viewBox="0 0 14 28" aria-hidden="true"><path d="M2 2L12 14L2 26" vector-effect="non-scaling-stroke"/></svg></button>
+</div>
+
+<section class="row links">
+ <p>Suyeon Kim</p>
+ <div>
+  <p><a href="https://sululalah.com">sululalah.com</a></p>
+  <p><a href="https://www.instagram.com/suyeeooonnnn_va">@suyeeooonnnn_va</a></p>
+ </div>
+</section>
 </div>
 </main>
+<script>
+{
+/* Arrows on either side of the floor plans */
+const strip=document.getElementById('plans'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const step=()=>strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+const show=()=>{prev.disabled=strip.scrollLeft<8;next.disabled=strip.scrollLeft>strip.scrollWidth-strip.clientWidth-8};
+const go=d=>strip.scrollBy({left:d*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+strip.addEventListener('scroll',show,{passive:true});addEventListener('resize',show);show();
+}
+</script>
 </body>
 </html>
