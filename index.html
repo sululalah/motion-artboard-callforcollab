@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion Artboard</title>
-<meta name="claude:search" content="Call for artists and collaborators for Motion Artboard, a performance and dance workshop in February 2027. A quiet white document, like an online PDF, with a friendly greeting, a serif title, format, schedule, location, collaborator roles, photographs and three floor plans to swipe through. Also an open call.">
+<meta name="claude:search" content="Call for artists and collaborators for Motion Artboard, a performance and dance workshop in February 2027. A quiet white document, like an online PDF, with a friendly greeting, a serif title, format, schedule, location, collaborator roles, photographs, short videos and three floor plans to swipe through. Also an open call.">
 <meta name="description" content="Call for artists and collaborators. Performance and workshop, Winter 2027, FHNW Academy of Art and Design.">
 <link rel="canonical" href="https://sululalah.github.io/motion-artboard-callforcollab/">
 <meta property="og:url" content="https://sululalah.github.io/motion-artboard-callforcollab/">
@@ -72,6 +72,13 @@ sup,sub{font-size:.75em;line-height:0}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 -16px 56px}
 .photos .full{grid-column:1/-1}
 .photos img{height:100%;object-fit:cover}
+.photos video{display:block;width:100%;height:auto;cursor:pointer}
+.photos .half{aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 45%}
+.photos video.half{object-position:50% 85%}
+.loud{position:relative}
+.loud button{position:absolute;right:6px;bottom:4px;min-height:44px;padding:0 10px;border:0;background:none;color:#111;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.loud button:focus-visible{outline:2px solid #111;outline-offset:-4px}
+.photos video:focus-visible{outline:2px solid #111;outline-offset:3px}
 
 @media(min-width:800px){
  body{font-size:18px}
@@ -86,7 +93,6 @@ sup,sub{font-size:.75em;line-height:0}
  .deck{--side:64px;margin:0}.deck button{width:64px}#prev{padding-left:22px}#next{padding-right:22px}.deck svg{width:20px;height:40px}
  .plans figure{padding-block:20px 24px}
  .photos{margin:0 0 72px;gap:12px}
- .photos .tall{aspect-ratio:4/3;object-position:50% 42%}
 }
 @media print{.row,figure{break-inside:avoid}}
 </style>
@@ -160,12 +166,19 @@ sup,sub{font-size:.75em;line-height:0}
  <h2>Research Archive, Process</h2>
 </section>
 <div class="photos">
+ <video class="full" src="videos/dance-and-trace.mp4" poster="videos/dance-and-trace.jpg" width="1280" height="682" muted loop playsinline preload="none" tabindex="0" aria-label="Video: a dancer moves on the left while her movement is drawn in violet and green on the right"></video>
  <img class="full" loading="lazy" src="images/dancer-lines.jpg" width="2000" height="1120" alt="A dancer in silhouette with raised arms beside a screen of thin red, violet and turquoise lines">
  <img loading="lazy" src="images/screen-lines.jpg" width="1500" height="1468" alt="An upright screen filled with drawn lines of movement">
  <img loading="lazy" src="images/screen-tape.jpg" width="1500" height="1810" alt="An upright black screen with broad white and mint strokes of movement">
  <img class="full" loading="lazy" src="images/dancer-floor.jpg" width="2000" height="1119" alt="A dancer low on the floor in front of a backlit screen">
- <img class="full tall" loading="lazy" src="images/screens.jpg" width="1500" height="2000" alt="Three screens in a dark room showing coloured shapes and lines">
+ <video class="half" src="videos/studio.mp4" poster="videos/studio.jpg" width="720" height="1280" muted loop playsinline preload="none" tabindex="0" aria-label="Video: a dancer in a studio, seen between lights and stands"></video>
+ <img class="half" loading="lazy" src="images/screens.jpg" width="1500" height="2000" alt="Three screens in a dark room showing coloured shapes and lines">
  <img class="full" loading="lazy" src="images/dancer-tape.jpg" width="2000" height="1115" alt="A dancer in silhouette bending her arms overhead in front of green and yellow strokes">
+ <div class="full loud">
+  <video id="tune" src="videos/artboard.mp4" poster="videos/artboard.jpg" width="952" height="712" muted loop playsinline preload="none" tabindex="0" aria-label="Video with music: soft strokes of movement appear and fade on a white artboard"></video>
+ <button type="button" id="sound" aria-pressed="false">Sound on</button>
+ </div>
+ <video class="full" src="videos/sequence.mp4" poster="videos/sequence.jpg" width="1080" height="664" muted loop playsinline preload="none" tabindex="0" aria-label="Video: a dancer in silhouette moves in front of a backlit screen"></video>
  <img class="full" loading="lazy" src="images/dancer-passing.jpg" width="2000" height="1119" alt="A dancer passing the screen while it records her movement">
 </div>
 
@@ -201,6 +214,27 @@ const show=()=>{prev.disabled=strip.scrollLeft<8;next.disabled=strip.scrollLeft>
 const go=d=>strip.scrollBy({left:d*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
 strip.addEventListener('scroll',show,{passive:true});addEventListener('resize',show);show();
+
+/* Videos: silent loops that play only while on screen. Tap to pause or play. */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const play=v=>v.play().catch(()=>{});
+/* The artboard video has music: tap it, or the label, to hear it from the start */
+const tune=document.getElementById('tune'),sound=document.getElementById('sound');
+const hush=()=>{tune.muted=true;sound.textContent='Sound on';sound.setAttribute('aria-pressed','false')};
+const toggleSound=()=>{
+  if(!tune.muted){hush();if(calm)tune.pause();return}
+  tune.muted=false;tune.currentTime=0;
+  tune.play().then(()=>{sound.textContent='Sound off';sound.setAttribute('aria-pressed','true')}).catch(hush);
+};
+sound.onclick=toggleSound;
+const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;
+  if(!e.isIntersecting){v.pause();if(v===tune)hush()}else if(!calm&&!v.dataset.held)play(v)}},{threshold:.25});
+for(const v of document.querySelectorAll('video')){
+  v.muted=true;io.observe(v);
+  const flip=v===tune?toggleSound:()=>{if(v.paused){delete v.dataset.held;play(v)}else{v.dataset.held=1;v.pause()}};
+  v.onclick=flip;
+  v.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+}
 }
 </script>
 </body>
